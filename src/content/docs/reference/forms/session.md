@@ -1,12 +1,12 @@
 ---
 title: Session
-description: Configure a signed session cookie and share small values between Forms pages.
-lastUpdated: 2026-09-12
+description: Configure the encrypted session cookie and share small values between Forms pages.
+lastUpdated: 2026-12-23
 ---
 
 Astro Utils Forms uses a session to store [CSRF](https://developer.mozilla.org/en-US/docs/Glossary/CSRF) validation secrets and application values.
 
-The session is stored as an signed JSON Web Token in a browser cookie.
+The session is stored in a browser cookie, compressed and encrypted with your `secret`.
 
 ## Read and update session values
 
@@ -44,7 +44,6 @@ export const onRequest = sequence(
             cookieOptions: {
                 httpOnly: true,
                 sameSite: 'lax',
-                secure: import.meta.env.PROD,
                 maxAge: 60 * 60 * 24 * 7,
             },
         },
@@ -54,6 +53,8 @@ export const onRequest = sequence(
 
 ## Lifetime and contents
 
-`maxAge` is measured in seconds; the example lasts seven days. Keep `FORMS_SECRET` stable across restarts. An expired or invalid token starts an empty session; changing the signing secret invalidates existing sessions.
+`maxAge` is measured in seconds and must be positive; the default, and the example, is seven days. The server checks the expiry itself, and a page visit renews the session once half of its life has passed.
 
-A signature detects tampering; it does **not** hide the payload from the cookie holder. Store small identifiers and preferences, not passwords or confidential records. Cookies have a limited size and accompany requests, so move growing lists and durable data into application storage. Set `secure` for HTTPS deployments; local HTTP development needs it disabled.
+Keep `FORMS_SECRET` stable across restarts. An expired or invalid cookie starts an empty session, and so does changing the secret.
+
+The visitor can neither read nor change the cookie. It still accompanies every request and is limited to about 4 KB, so store small identifiers and preferences, and move growing lists and durable data into application storage.

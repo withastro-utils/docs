@@ -87,4 +87,4 @@ Do not use the array index as the key when items can be inserted, removed, or re
 
 Saving a child renders that child again. Deleting changes the parent's list, so `reloadState()` requests a parent rerender and updates the count. If parent data comes from a database, reload it in the parent bind's `on.reloadState` callback before rendering.
 
-Keep the JWT (cookie session) small. For a larger list, use durable storage and fetch only the items shown on the page.
+Keep the cookie session small. For a larger list, use durable storage and fetch only the items shown on the page.

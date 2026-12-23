@@ -14,7 +14,7 @@ Use the complete [Forms setup](/docs/guides/forms/getting-started/index.md). Ins
 
 <!-- SETUP -->
 
-For deployment, follow [configuration](/docs/reference/forms/configuration/index.md) and supply a stable environment secret. Do not commit secrets. Sessions are signed, not encrypted; do not treat them as permanent application storage.
+For deployment, follow [configuration](/docs/reference/forms/configuration/index.md) and supply a stable environment secret. Do not commit secrets. Sessions are encrypted but live in a small cookie; do not treat them as permanent application storage.
 
 ## Build the product filter
 

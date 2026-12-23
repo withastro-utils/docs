@@ -1,7 +1,7 @@
 ---
 title: Response API
 description: Status, headers, bodies, redirects, files, cookies, and streaming with ExpressResponse.
-lastUpdated: 2026-09-12
+lastUpdated: 2026-12-23
 ---
 
 ## Return JSON with status and headers
@@ -63,8 +63,8 @@ Set headers before the first write, and always end the response. For a file alre
 | `end(body?)` | Ends the response. |
 | `write(chunk, encoding?)` | Starts or continues a streamed response. |
 | `redirect(url, status?)` | Redirects with status 302 by default. |
-| `sendFile(path)` | Streams a file and infers its content type. |
-| `attachment(path, name?)` | Streams a file as a download. |
+| `sendFile(path)` | Streams a file and infers its content type. The path is not restricted, never pass one that comes from the visitor without checking it. |
+| `attachment(path, name?)` | Streams a file as a download. Same warning as `sendFile`. |
 
 ## Headers and cookies
 

@@ -1,7 +1,7 @@
 ---
 title: Express Endpoints quickstart
 description: Create and call an Astro API route with Express-style request and response helpers.
-lastUpdated: 2026-09-12
+lastUpdated: 2026-12-23
 ---
 
 import InstallTabs from '../../../components/InstallTabs.astro';
@@ -58,15 +58,15 @@ The response is `{"message":"Hello, Alex!"}`. Sending `{}` returns status 400 an
 ## Parse a different body
 
 `router.body('multipart')` makes uploaded files available on `req.filesOne` and `req.filesMany`. Use `urlencoded` for an ordinary HTML form or `text` for a text body. 
-The default `auto` mode selects the parser from `Content-Type`.
+The default `auto` mode selects the parser from `Content-Type`. A body is limited in size (1 MB, or 15 MB for `multipart` and `raw`), see [body size limit](/docs/reference/express/router-and-errors/#body-size-limit).
 
 See [request examples](/docs/reference/express/request/) and [response examples](/docs/reference/express/response/).
 
 ## Add schema validation
 
-For schema-based validation, install the Zod major version supported by the package's [express-zod-safe](https://www.npmjs.com/package/express-zod-safe) integration:
+For schema-based validation, install Zod 4, which is a peer dependency of the package:
 
-<InstallTabs packages="zod@^4" />
+<InstallTabs packages="zod@^4.6.7" />
 
 ```ts title="src/pages/api/validated-hello.ts"
 import { ExpressRoute } from '@astro-utils/express-endpoints';
@@ -74,19 +74,17 @@ import { z } from 'zod';
 
 const router = new ExpressRoute();
 
-router.validate({ 
-    body: z.object({ 
-        name: z.string().trim().min(1) 
+export const POST = router
+    .validate({
+        body: z.object({
+            name: z.string().trim().min(1)
+        })
     })
-});
-
-export const POST = router.route((req, res) => {
-    res.json({ message: `Hello, ${req.body.name}!` });
-});
+    .route((req, res) => {
+        res.json({ message: `Hello, ${req.body.name}!` });
+    });
 ```
 
-By default, it's relax validation that ignore extra properties, defaults to:
-- defaultSchemaObject: lax
-- missingSchemaBehavior: any
+The handler gets the validated body, so `req.body.name` is a trimmed `string`, and properties that are not in the schema are removed. An invalid request gets status 400 and the Zod issues before the handler runs.
 
 Validation applies to the next route created by this router. Review [middleware and error handling](/docs/reference/express/router-and-errors/) before composing several handlers.

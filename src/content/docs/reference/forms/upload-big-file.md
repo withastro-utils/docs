@@ -1,7 +1,7 @@
 ---
 title: Large file upload API
 description: Configure chunked uploads, match progress controls, and handle failures.
-lastUpdated: 2026-09-12
+lastUpdated: 2026-12-23
 ---
 
 ## Upload a file
