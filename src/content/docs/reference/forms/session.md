@@ -6,7 +6,7 @@ lastUpdated: 2026-12-23
 
 Astro Utils Forms uses a session to store [CSRF](https://developer.mozilla.org/en-US/docs/Glossary/CSRF) validation secrets and application values.
 
-The session is stored in a browser cookie, compressed and encrypted with your `secret`.
+The session is stored in a browser cookie, encrypted with your `secret`.
 
 ## Read and update session values
 
